@@ -21,10 +21,10 @@
     <p>Détente haut de gamme — Livré, installé & testé chez vous. Le client fournit l'eau + accès électricité.</p>
     <div class="hero-btns"><a class="btn-dark" href="#packs">Voir les packs Jacuzzi →</a><a class="btn-outline" href="index.html">Retour Accueil</a></div>
     <div><span class="page-hero-badge">★ <b>Queen Lounge</b> &nbsp;•&nbsp; Caution 50 000 FCFA • Installé & testé</span></div>
+    <div><span class="delivery-note"><i></i> Livraison à domicile <b>non disponible</b> — Retrait sur place • Plus d'infos sur WhatsApp</span></div>
   </div>
 </header>
 <section class="section" id="packs"><div class="grid-3"><div class="card pack-card "><h3>Pack Bulle Romantique</h3><p>Le Jacuzzi VIP seul — Idéal couple / soirée romantique.</p><div class="price">60 000 <small>FCFA</small></div><button class="btn-dark" onclick="openModal('Pack Bulle Romantique - 60000F',true)">Réserver →</button></div><div class="card pack-card "><h3>Pack Chill & Pool</h3><p>Jacuzzi VIP + 2 Chichas complètes</p><div class="price">70 000 <small>FCFA</small></div><button class="btn-dark" onclick="openModal('Pack Chill & Pool - 70000F',true)">Réserver →</button></div><div class="card pack-card popular"><span class="tag">Idéal Anniversaire</span><h3>Jacuzzi + Lounge</h3><p>Jacuzzi VIP + 1 Ensemble Table Cube + 4 Chaises LED + 1 Chicha</p><div class="price">80 000 <small>FCFA</small></div><button class="btn-dark" onclick="openModal('Pack Queen Lounge VIP - 80000F',true)">Réserver →</button></div></div>
-
 </section>
   <footer><strong>QUEEN LOUNGE BY QUEEN HOUSE</strong><br>Libreville • Akanda • Owendo • Caution obligatoire<br>© 2026 Queen Lounge by Queen House — Tous droits réservés</footer><div class="modal" id="modal"><div class="modal-box">
   <div class="modal-head"><div><span class="eyebrow">Queen Lounge — Libreville</span><h3>Réserver</h3><p>Complétez votre réservation en 2 minutes.</p></div><span onclick="closeModal()">×</span></div>
@@ -33,6 +33,7 @@
   <div class="field two"><div><label>Téléphone *</label><input type="tel" id="selPhone" placeholder="06 XX XX XX"></div><div><label>Date *</label><input type="date" id="selDate"></div></div>
   <div class="field"><label>Adresse exacte / Quartier *</label><input type="text" id="selAdresse" placeholder="Ex : Angondjé, Akanda"></div>
   <div class="field"><label>Heure de livraison</label><select id="selHeure"><option>Matin 09:00 - 11:00</option><option>Après-midi 13:00 - 15:00</option><option>Soir 16:00 - 18:00</option></select></div>
+  <div class="delivery-note-modal">🚫 <span><b>Livraison à domicile non disponible.</b><br>Retrait sur place — Plus d'infos sur WhatsApp.</span></div>
   <div class="field"><label>Paiement</label><div class="pay-grid">
     <p style="font-size:12px;color:#888;margin:0 0 8px">Acompte obligatoire pour confirmer votre date. Choisissez comment vous payez :</p><div class="pay-opt active" onclick="selectPay(this)" data-pay="Payer tout maintenant"><b>Payer tout maintenant</b><small>Tu paies le total + caution d'un coup</small></div>
     <div class="pay-opt" onclick="selectPay(this)" data-pay="Acompte + solde sur place"><b>Acompte + solde sur place</b><small>Tu donnes l'acompte maintenant, le reste à la livraison</small></div>
