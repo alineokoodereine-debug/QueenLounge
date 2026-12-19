@@ -7,6 +7,14 @@
 <title>Combos Complets | Queen Lounge by Queen House</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Sécurité : si style.css no carga el .show, el modal igual abre */
+.modal{display:none}
+.modal.show{display:flex}
+.modal-box{max-height:90vh;overflow-y:auto}
+.pay-opt{cursor:pointer}
+.pay-opt.active{outline:2px solid #C9A86A}
+</style>
 </head>
 <body>
 
@@ -42,7 +50,6 @@
 
 <section class="section" id="packs">
 
-<!-- CRÉE TON COMBO — PERSONNALISÉ -->
 <div class="combo-hero-card">
   <div>
     <span class="eyebrow" style="color:#E8DDC8">Sur mesure — C'est vous qui choisissez</span>
@@ -55,40 +62,16 @@
 
 <div id="comboBuilder" class="builder" style="display:none">
   <h3 style="font-size:28px">Composez votre combo</h3>
-
   <div class="combo-grid">
-
     <div class="combo-item"><img src="alta.jpg" alt="Table haute LED"><div class="combo-item-body"><span class="unit">7 000 FCFA / unité</span><h4>Table haute LED</h4><p>Idéale pour apéro debout, lumineuse</p><div class="qty-row"><button class="qty-btn" onclick="changeQty('tableHaute',-1)">−</button><span class="qty-val" id="qty-tableHaute">0</span><button class="qty-btn" onclick="changeQty('tableHaute',1)">+</button><span class="qty-max">Max 2</span></div></div></div>
-
     <div class="combo-item"><img src="alta1.jpg" alt="Chaise longue LED"><div class="combo-item-body"><span class="unit">4 000 FCFA / unité</span><h4>Chaise longue LED</h4><p>Assise lumineuse, confort premium</p><div class="qty-row"><button class="qty-btn" onclick="changeQty('chaise',-1)">−</button><span class="qty-val" id="qty-chaise">0</span><button class="qty-btn" onclick="changeQty('chaise',1)">+</button><span class="qty-max">Max 4</span></div></div></div>
-
     <div class="combo-item"><img src="cu1.jpg" alt="Table cube LED"><div class="combo-item-body"><span class="unit">9 000 FCFA / unité</span><h4>Table cube LED</h4><p>Centre de votre lounge, change de couleur</p><div class="qty-row"><button class="qty-btn" onclick="changeQty('tableCube',-1)">−</button><span class="qty-val" id="qty-tableCube">0</span><button class="qty-btn" onclick="changeQty('tableCube',1)">+</button><span class="qty-max">Max 2</span></div></div></div>
-
     <div class="combo-item"><img src="sofa.jpg" alt="Sofa LED"><div class="combo-item-body"><span class="unit">12 000 FCFA / unité</span><h4>Sofa LED</h4><p>Pour se poser à plusieurs, effet wow</p><div class="qty-row"><button class="qty-btn" onclick="changeQty('sofa',-1)">−</button><span class="qty-val" id="qty-sofa">0</span><button class="qty-btn" onclick="changeQty('sofa',1)">+</button><span class="qty-max">Max 2</span></div></div></div>
-
     <div class="combo-item"><img src="sillones.jpg" alt="Fauteuil / Sillón LED"><div class="combo-item-body"><span class="unit">6 000 FCFA / unité</span><h4>Fauteuil / Sillón LED</h4><p>Coin chill individuel, très demandé</p><div class="qty-row"><button class="qty-btn" onclick="changeQty('fauteuil',-1)">−</button><span class="qty-val" id="qty-fauteuil">0</span><button class="qty-btn" onclick="changeQty('fauteuil',1)">+</button><span class="qty-max">Max 4</span></div></div></div>
-
     <div class="combo-item"><img src="a.jpg" alt="Chicha complète"><div class="combo-item-body"><span class="unit">7 000 FCFA / unité</span><h4>Chicha complète</h4><p>Prête à fumer, goûts & charbons inclus</p><div class="qty-row"><button class="qty-btn" onclick="changeQty('chicha',-1)">−</button><span class="qty-val" id="qty-chicha">0</span><button class="qty-btn" onclick="changeQty('chicha',1)">+</button><span class="qty-max">Max 5</span></div></div></div>
-
     <div class="combo-item"><img src="jacuzzi.jpeg" alt="Jacuzzi VIP"><div class="combo-item-body"><span class="unit">60 000 FCFA</span><h4>Jacuzzi VIP</h4><p>1 seule unité — livré, installé & testé</p><div class="qty-row"><button class="qty-btn" onclick="changeQty('jacuzzi',-1)">−</button><span class="qty-val" id="qty-jacuzzi">0</span><button class="qty-btn" onclick="changeQty('jacuzzi',1)">+</button><span class="qty-max">Max 1</span></div></div></div>
-
-    <div class="combo-item">
-      <img src="chaise .jpeg" alt="Chaise Acapulco">
-      <div class="combo-item-body">
-        <span class="unit">5 000 FCFA / unité</span>
-        <h4>Chaise Acapulco</h4>
-        <p>Idéales pour se détendre et apporter cette touche chic à vos événements.</p>
-        <div class="qty-row">
-          <button class="qty-btn" onclick="changeQty('acapulco',-1)">−</button>
-          <span class="qty-val" id="qty-acapulco">0</span>
-          <button class="qty-btn" onclick="changeQty('acapulco',1)">+</button>
-          <span class="qty-max">Max 5</span>
-        </div>
-      </div>
-    </div>
-
+    <div class="combo-item"><img src="chaise.jpeg" alt="Chaise Acapulco"><div class="combo-item-body"><span class="unit">5 000 FCFA / unité</span><h4>Chaise Acapulco</h4><p>Idéales pour se détendre et apporter cette touche chic à vos événements.</p><div class="qty-row"><button class="qty-btn" onclick="changeQty('acapulco',-1)">−</button><span class="qty-val" id="qty-acapulco">0</span><button class="qty-btn" onclick="changeQty('acapulco',1)">+</button><span class="qty-max">Max 5</span></div></div></div>
   </div>
-
   <div class="combo-summary">
     <b style="font-family:'Cormorant Garamond',serif;font-size:20px">Votre combo :</b>
     <ul id="comboList"><li style="color:#999">Aucun élément sélectionné pour le moment.</li></ul>
@@ -117,26 +100,31 @@
 
 <footer><strong>QUEEN LOUNGE BY QUEEN HOUSE</strong><br>Libreville • Akanda • Owendo • Caution obligatoire<br>© 2026 Queen Lounge by Queen House — Tous droits réservés</footer>
 
-<div class="modal" id="modal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <div><span class="eyebrow">Queen Lounge — Libreville</span><h3>Réserver</h3><p id="modalPackName">Complétez votre demande</p></div>
-      <button class="modal-close" onclick="closeModal()">×</button>
-    </div>
-    <form onsubmit="sendWhatsApp(event)">
-      <label>Nom complet <input type="text" id="fName" required placeholder="Votre nom"></label>
-      <label>Téléphone <input type="tel" id="fPhone" required placeholder="+241 ..."></label>
-      <label>Date de l'événement <input type="date" id="fDate" required></label>
-      <label>Lieu <input type="text" id="fPlace" placeholder="Libreville / Akanda / Owendo"></label>
-      <label>Message <textarea id="fMsg" rows="3" placeholder="Précisez heure, durée, adresse..."></textarea></label>
-      <button type="submit" class="btn-dark full">Envoyer sur WhatsApp →</button>
-    </form>
-  </div>
-</div>
+<!-- MODAL COMPLETO RECUPERADO DEL ANTIGUO -->
+<div class="modal" id="modal"><div class="modal-box">
+  <div class="modal-head"><div><span class="eyebrow">Queen Lounge — Libreville</span><h3>Réserver</h3><p id="modalPackName">Complétez votre réservation en 2 minutes.</p></div><span onclick="closeModal()" style="cursor:pointer;font-size:28px">×</span></div>
+  <div class="field"><label>Pack sélectionné</label><input type="text" id="selService" readonly></div>
+  <div class="field"><label>Nom &amp; Prénom *</label><input type="text" id="selName" placeholder="Ex : Grâce Mba"></div>
+  <div class="field two"><div><label>Téléphone *</label><input type="tel" id="selPhone" placeholder="06 XX XX XX"></div><div><label>Date *</label><input type="date" id="selDate"></div></div>
+  <div class="field"><label>Adresse exacte / Quartier *</label><input type="text" id="selAdresse" placeholder="Ex : Angondjé, Akanda"></div>
+  <div class="field"><label>Heure de livraison</label><select id="selHeure"><option>Matin 09:00 - 11:00</option><option>Après-midi 13:00 - 15:00</option><option>Soir 16:00 - 18:00</option></select></div>
+  <div class="field"><label>Message (optionnel)</label><input type="text" id="selMsg" placeholder="Heure, durée, précisions..."></div>
+  <div class="field"><label>Paiement</label><div class="pay-grid">
+    <p style="font-size:12px;color:#888;margin:0 0 8px">Acompte obligatoire pour confirmer votre date. Choisissez comment vous payez :</p>
+    <div class="pay-opt active" onclick="selectPay(this)" data-pay="Payer tout maintenant"><b>Payer tout maintenant</b><small>Tu paies le total + caution d'un coup</small></div>
+    <div class="pay-opt" onclick="selectPay(this)" data-pay="Acompte + solde sur place"><b>Acompte + solde sur place</b><small>Tu donnes l'acompte maintenant, le reste à la livraison</small></div>
+  </div></div>
+  <div id="securiteBox" class="securite" style="display:none"><b>Sécurité Jacuzzi &amp; Caution</b><br>• Le client fournit l'eau + accès électricité.<br>• Interdiction charbons près du jacuzzi.<br>• <b>Caution : 50% du total</b> si total &lt; 60 000 FCFA, <b>40%</b> si total ≥ 60 000 FCFA.</div>
+  <div id="cautionSimple" class="nota">Caution : <b>50% du total</b> si total &lt; 60 000 FCFA, <b>40%</b> si total ≥ 60 000 FCFA — Restituée après vérification.</div>
+  <button id="reserveBtn" class="btn-dark full" onclick="sendWhatsApp()">Réserver sur WhatsApp →</button>
+  <p id="reservationStatus" style="font-size:12px;margin-top:10px;color:#A12B20"></p>
+</div></div>
 
 <script>
 let currentPack = "Demande générale";
 let currentIsPack = false;
+let selectedPay = "Payer tout maintenant";
+let currentComboTotal = 0;
 
 const ITEMS = {
   tableHaute: { name: "Table haute LED", price: 7000, max: 2, qty: 0 },
@@ -149,106 +137,122 @@ const ITEMS = {
   acapulco: { name: "Chaise Acapulco", price: 5000, max: 5, qty: 0 }
 };
 
+const PACK_PRICES = {
+  "Pack Queen Lounge VIP - 80000F": 80000,
+  "Pack Combo Pool & Chill - 85000F": 85000,
+  "Pack Queen Royal - 100000F": 100000
+};
+
 function fmt(n){ return n.toLocaleString("fr-FR"); }
+function getCaution(total){ if(!total) return 0; return total < 60000 ? Math.round(total*0.50) : Math.round(total*0.40); }
 
-function toggleMenu(){
-  document.getElementById("navLinks").classList.toggle("open");
-}
-
+function toggleMenu(){ document.getElementById("navLinks").classList.toggle("open"); }
 function toggleDropdown(e){
   e.preventDefault();
   const dd = e.target.closest(".dropdown");
   dd.classList.toggle("open");
   e.target.setAttribute("aria-expanded", dd.classList.contains("open"));
 }
-
 function toggleComboBuilder(){
   const b = document.getElementById("comboBuilder");
   const isHidden = b.style.display === "none" || b.style.display === "";
   b.style.display = isHidden ? "block" : "none";
   if(isHidden){ b.scrollIntoView({ behavior: "smooth" }); }
 }
-
 function changeQty(key, delta){
-  const it = ITEMS[key];
-  if(!it) return;
+  const it = ITEMS[key]; if(!it) return;
   it.qty = Math.max(0, Math.min(it.max, it.qty + delta));
   document.getElementById("qty-" + key).textContent = it.qty;
   updateCombo();
 }
-
 function updateCombo(){
   const list = document.getElementById("comboList");
-  let total = 0;
-  let html = "";
+  let total = 0; let html = "";
   for(const key in ITEMS){
     const it = ITEMS[key];
-    if(it.qty > 0){
-      const line = it.qty * it.price;
-      total += line;
-      html += "<li>" + it.qty + " × " + it.name + " — " + fmt(line) + " FCFA</li>";
-    }
+    if(it.qty > 0){ const line = it.qty * it.price; total += line; html += "<li>" + it.qty + " × " + it.name + " — " + fmt(line) + " FCFA</li>"; }
   }
-  if(html === ""){ list.innerHTML = '<li style="color:#999">Aucun élément sélectionné pour le moment.</li>'; }
-  else { list.innerHTML = html; }
-  const caution = total === 0 ? 0 : (total < 60000 ? Math.round(total * 0.50) : Math.round(total * 0.40));
+  currentComboTotal = total;
+  list.innerHTML = html === "" ? '<li style="color:#999">Aucun élément sélectionné pour le moment.</li>' : html;
   document.getElementById("comboTotal").textContent = fmt(total);
-  document.getElementById("comboCaution").textContent = total === 0 ? "—" : fmt(caution);
+  document.getElementById("comboCaution").textContent = total === 0 ? "—" : fmt(getCaution(total));
 }
-
+function updateCautionBox(total, hasJacuzzi){
+  const sec = document.getElementById("securiteBox");
+  const simple = document.getElementById("cautionSimple");
+  if(hasJacuzzi){
+    sec.style.display = "block";
+    simple.style.display = "none";
+  } else {
+    sec.style.display = "none";
+    simple.style.display = "block";
+  }
+  if(total){
+    simple.innerHTML = "Caution pour ce pack : <b>" + fmt(getCaution(total)) + " FCFA</b> — Restituée après vérification.";
+  } else {
+    simple.innerHTML = "Caution : <b>50% du total</b> si total &lt; 60 000 FCFA, <b>40%</b> si total ≥ 60 000 FCFA — Restituée après vérification.";
+  }
+}
 function openModal(packName, isPack){
   currentPack = packName || "Demande générale";
   currentIsPack = !!isPack;
-  document.getElementById("modalPackName").textContent = currentPack;
+  document.getElementById("modalPackName").textContent = "Complétez votre réservation en 2 minutes.";
+  document.getElementById("selService").value = currentPack;
+  document.getElementById("reservationStatus").textContent = "";
+  const total = PACK_PRICES[currentPack] || 0;
+  const hasJacuzzi = currentPack.toLowerCase().includes("jacuzzi") || currentPack.toLowerCase().includes("pack") || currentPack.toLowerCase().includes("royal") || currentPack.toLowerCase().includes("pool");
+  updateCautionBox(total, hasJacuzzi);
   document.getElementById("modal").classList.add("show");
   document.body.style.overflow = "hidden";
 }
-
 function openComboModal(){
-  let total = 0;
-  let lines = [];
+  let total = 0; let lines = []; let hasJacuzzi = false;
   for(const key in ITEMS){
     const it = ITEMS[key];
-    if(it.qty > 0){
-      total += it.qty * it.price;
-      lines.push(it.qty + " x " + it.name);
-    }
+    if(it.qty > 0){ total += it.qty * it.price; lines.push(it.qty + " x " + it.name); if(key === "jacuzzi") hasJacuzzi = true; }
   }
   if(total === 0){ alert("Choisissez au moins un élément pour créer votre combo."); return; }
-  const caution = total < 60000 ? Math.round(total * 0.50) : Math.round(total * 0.40);
-  currentPack = "Combo personnalisé : " + lines.join(", ") + " | Total " + fmt(total) + " FCFA | Caution " + fmt(caution) + " FCFA";
+  currentPack = "Combo personnalisé : " + lines.join(", ") + " | Total " + fmt(total) + " FCFA | Caution " + fmt(getCaution(total)) + " FCFA";
   currentIsPack = true;
-  document.getElementById("modalPackName").textContent = currentPack;
+  document.getElementById("modalPackName").textContent = "Complétez votre réservation en 2 minutes.";
+  document.getElementById("selService").value = currentPack;
+  document.getElementById("reservationStatus").textContent = "";
+  updateCautionBox(total, hasJacuzzi);
   document.getElementById("modal").classList.add("show");
   document.body.style.overflow = "hidden";
 }
-
-function closeModal(){
-  document.getElementById("modal").classList.remove("show");
-  document.body.style.overflow = "";
+function closeModal(){ document.getElementById("modal").classList.remove("show"); document.body.style.overflow = ""; }
+function selectPay(el){
+  document.querySelectorAll(".pay-opt").forEach(o => o.classList.remove("active"));
+  el.classList.add("active");
+  selectedPay = el.getAttribute("data-pay");
 }
-
-function sendWhatsApp(e){
-  e.preventDefault();
-  const name = document.getElementById("fName").value.trim();
-  const phone = document.getElementById("fPhone").value.trim();
-  const date = document.getElementById("fDate").value;
-  const place = document.getElementById("fPlace").value.trim();
-  const msg = document.getElementById("fMsg").value.trim();
-  let text = "Bonjour Queen Lounge 👑%0A%0AJe veux réserver : " + encodeURIComponent(currentPack) + "%0A";
-  text += "Nom : " + encodeURIComponent(name) + "%0A";
-  text += "Téléphone : " + encodeURIComponent(phone) + "%0A";
-  if(date) text += "Date : " + encodeURIComponent(date) + "%0A";
-  if(place) text += "Lieu : " + encodeURIComponent(place) + "%0A";
-  if(msg) text += "Message : " + encodeURIComponent(msg);
-  // Remplace par ton numéro WhatsApp : 241XXXXXXXXX
-  window.open("https://wa.me/24162516457?text=" + text, "_blank");
-  closeModal();
+function sendWhatsApp(){
+  const name = document.getElementById("selName").value.trim();
+  const phone = document.getElementById("selPhone").value.trim();
+  const date = document.getElementById("selDate").value;
+  const adresse = document.getElementById("selAdresse").value.trim();
+  const heure = document.getElementById("selHeure").value;
+  const msg = document.getElementById("selMsg").value.trim();
+  const status = document.getElementById("reservationStatus");
+  if(!name || !phone || !date || !adresse){
+    status.textContent = "Merci de remplir : Nom, Téléphone, Date et Adresse.";
+    return;
+  }
+  let text = "Bonjour Queen Lounge 👑\n\nJe veux réserver : " + currentPack + "\n";
+  text += "Nom : " + name + "\n";
+  text += "Téléphone : " + phone + "\n";
+  text += "Date : " + date + "\n";
+  text += "Adresse : " + adresse + "\n";
+  text += "Heure de livraison : " + heure + "\n";
+  text += "Paiement : " + selectedPay + "\n";
+  if(msg) text += "Message : " + msg;
+  window.open("https://wa.me/24162516457?text=" + encodeURIComponent(text), "_blank");
+  status.style.color = "#1E7A3C";
+  status.textContent = "Ouvert sur WhatsApp ✅";
+  setTimeout(closeModal, 800);
 }
-
-document.addEventListener("click", function(e){
-  if(e.target.id === "modal"){ closeModal(); }
-});
+document.addEventListener("click", function(e){ if(e.target.id === "modal"){ closeModal(); } });
 </script>
 
 </body>
