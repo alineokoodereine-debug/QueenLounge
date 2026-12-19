@@ -313,3 +313,46 @@ input, select, textarea{ -webkit-appearance:none; appearance:none; }
 @media(max-width:560px){
   .pack-card .pack-img{ height:170px !important; }
 }
+/* === Mini info Livraison non disponible — elegante === */
+.delivery-note{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:rgba(255,255,255,.92);
+  border:1px solid #C9A86A;
+  color:#0B0B0B;
+  padding:9px 15px;
+  border-radius:999px;
+  font-size:11px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  font-weight:500;
+  margin-top:14px;
+  line-height:1.4;
+}
+.delivery-note i{
+  width:7px;
+  height:7px;
+  background:#C9A86A;
+  border-radius:50%;
+  flex-shrink:0;
+  display:inline-block;
+}
+.delivery-note b{ color:#0B0B0B; }
+.delivery-note-modal{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  background:#FFFBF2;
+  border:1px solid #E8DDC8;
+  border-radius:12px;
+  padding:12px 14px;
+  font-size:13px;
+  line-height:1.6;
+  color:#444;
+  margin-bottom:14px;
+}
+.delivery-note-modal b{ color:#0B0B0B; }
+@media(max-width:560px){
+  .delivery-note{ font-size:10px; letter-spacing:1px; padding:8px 12px; }
+}
